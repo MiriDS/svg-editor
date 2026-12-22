@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 import { az } from '../i18n/az';
 import { setTool } from '../store/selection';
-import { get, set, useEditor } from '../store/state';
+import { get, hasTimeline, set, useEditor } from '../store/state';
 import { cx, IconButton } from '../ui/controls';
 import ui from '../ui/ui.module.css';
 import css from './Canvas.module.css';
@@ -12,7 +12,7 @@ const toggleSheet = (sheet: 'left' | 'right') => set({ sheet: get().sheet === sh
 export function ToolRail() {
   const tool = useEditor((s) => s.tool);
   const lottie = useEditor((s) => !!s.lottie);
-  const timeline = useEditor((s) => !!s.lottie || s.rightTab === 'animation');
+  const timeline = useEditor(hasTimeline);
   const sheet = useEditor((s) => s.sheet);
   return (
     <nav className={cx(ui.floating, css.rail, timeline && css.raised)} aria-label={az.tools.label}>

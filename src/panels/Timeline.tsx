@@ -8,7 +8,7 @@ import { replay, setDelay } from '../store/document';
 import { commitSince, takeSnapshot } from '../store/history';
 import { editLottie } from '../store/lottie';
 import { select, selectLayer } from '../store/selection';
-import { get, set, useEditor, type State } from '../store/state';
+import { get, hasTimeline, set, useEditor, type State } from '../store/state';
 import { Button, cx } from '../ui/controls';
 import ui from '../ui/ui.module.css';
 import { layerName, layerType } from './LottieLayers';
@@ -223,7 +223,7 @@ function LottieTracks({ lottie: d }: { lottie: Lottie }) {
 }
 
 export function Timeline() {
-  const visible = useEditor((s) => !!s.lottie || s.rightTab === 'animation');
+  const visible = useEditor(hasTimeline);
   const lottie = useEditor((s) => s.lottie);
   const playing = useEditor((s) => s.playing);
   if (!visible) return null;

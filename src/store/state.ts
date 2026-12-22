@@ -92,8 +92,8 @@ export const initialState: State = {
   zoom: 1,
   panX: 0,
   panY: 0,
-  viewW: 808,
-  viewH: 840,
+  viewW: 0,
+  viewH: 0,
   autoFit: true,
   draft: null,
   pen: null,
@@ -126,5 +126,8 @@ export function say(toast: string) {
   set({ toast });
   toastTimer = setTimeout(() => set({ toast: '' }), 3200);
 }
+
+/** Zaman xətti Lottie rejimində həmişə, SVG rejimində «Animasiya» bölməsində açıqdır. */
+export const hasTimeline = (s: State) => !!s.lottie || s.rightTab === 'animation';
 
 export const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;

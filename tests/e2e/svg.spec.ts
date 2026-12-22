@@ -254,3 +254,70 @@ test('500 fiqurda sürüşdürmə: yalnız dəyişən fiqur yenilənir', async (
   expect(r.changed).toBe(1);
   expect(r.median).toBeLessThan(25);
 });
+
+test('ölçü, döndərmə, yapışma, çərçivə ilə seçim və təkərlə yaxınlaşdırma', async ({ page }) => {
+  await blank(page);
+  await page.keyboard.press('r');
+  await drag(page, [100, 100], [200, 200]);
+  await page.keyboard.press('r');
+  await drag(page, [300, 300], [350, 350]);
+  const value = async (name: string) => +(await field(page, name).inputValue());
+
+  // Sol kənar birinci fiqurun sağ kənarına (200) yapışır, Alt ilə yapışmır.
+  await drag(page, [325, 325], [228, 330]);
+  expect(await value('X mövqeyi')).toBe(200);
+  await page.keyboard.press('Control+z');
+  await page.keyboard.down('Alt');
+  await drag(page, [325, 325], [228, 330]);
+  await page.keyboard.up('Alt');
+  expect(Math.abs((await value('X mövqeyi')) - 203)).toBeLessThan(1);
+  await page.keyboard.press('Control+z');
+
+  // Küncdən böyütmə: əks künc yerində qalır.
+  await drag(page, [350, 350], [400, 380]);
+  expect(await value('X mövqeyi')).toBe(300);
+  expect(Math.abs((await value('En')) - 100)).toBeLessThan(1);
+  expect(Math.abs((await value('Hündürlük')) - 80)).toBeLessThan(1);
+
+  // Shift ilə 90° döndərmə en və hündürlüyü dəyişir.
+  const rotate = (await canvas(page).locator('[data-handle=rotate] circle').last().boundingBox())!;
+  const right = await at(page, 480, 341);
+  await page.mouse.move(rotate.x + 5, rotate.y + 5);
+  await page.mouse.down();
+  await page.keyboard.down('Shift');
+  await page.mouse.move(right.x, right.y, { steps: 5 });
+  await page.mouse.up();
+  await page.keyboard.up('Shift');
+  expect(Math.abs((await value('En')) - 80)).toBeLessThan(1);
+
+  await page.keyboard.press('Escape');
+  await drag(page, [50, 50], [450, 450]);
+  await expect(page.getByRole('heading', { name: '2 fiqur' })).toBeVisible();
+
+  // Kursorun altındakı nöqtə yerində qalır.
+  const before = await at(page, 100, 100);
+  await page.mouse.move(before.x, before.y);
+  await page.keyboard.down('Control');
+  await page.mouse.wheel(0, -50);
+  await page.keyboard.up('Control');
+  await expect(page.getByTitle('100% göstər')).not.toHaveText('133%');
+  const after = await at(page, 100, 100);
+  expect(Math.hypot(after.x - before.x, after.y - before.y)).toBeLessThan(1);
+});
+
+test('qatlar: sürüşdürüb sıralama, ad, gizlətmə, kilid', async ({ page }) => {
+  await sample(page, 'SVG nümunəsi');
+  const row = (name: string) => layers(page).filter({ has: page.getByRole('button', { name, exact: true }) });
+  await row('Kölgə').dragTo(row('Kəsik'));
+  await expect(layers(page).nth(4)).toHaveText('Kölgə');
+  await button(page, 'Kölgə').press('F2');
+  await page.getByLabel('Qatın adı').fill('Yer');
+  await page.getByLabel('Qatın adı').press('Enter');
+  await expect(button(page, 'Yer')).toBeVisible();
+  const count = await shapes(page).count();
+  await button(page, 'Gizlət: Yer').click();
+  await expect(shapes(page)).toHaveCount(count - 1);
+  await button(page, 'Kilidlə: Gövdə').click();
+  await click(page, 180, 380);
+  await expect(page.getByRole('heading', { name: 'Gövdə' })).toHaveCount(0);
+});

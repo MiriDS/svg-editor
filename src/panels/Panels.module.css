@@ -78,7 +78,7 @@
 .over::before {
   content: '';
   position: absolute;
-  inset: -1px 0 auto;
+  inset: 0 0 auto;
   height: 2px;
   background: var(--accent);
 }
