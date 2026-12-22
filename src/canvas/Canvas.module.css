@@ -184,12 +184,15 @@
   transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 
-.tool:hover {
-  background: var(--active);
-}
+/* Toxunma ekranında hover basılandan sonra ilişib qalır. */
+@media (hover: hover) {
+  .tool:hover {
+    background: var(--active);
+  }
 
-.tool:hover svg {
-  transform: scale(1.14);
+  .tool:hover svg {
+    transform: scale(1.14);
+  }
 }
 
 .tool[aria-pressed='true'] {

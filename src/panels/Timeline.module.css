@@ -60,6 +60,11 @@
   height: 28px;
 }
 
+.row input {
+  position: relative;
+  z-index: 1;
+}
+
 .row.selected {
   background: var(--button);
 }

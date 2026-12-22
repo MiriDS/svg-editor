@@ -88,8 +88,10 @@ export function listenShortcuts() {
     const t = e.target as HTMLElement;
     const s = get();
     if (s.view !== 'editor' || s.exporting || e.defaultPrevented) return;
-    // Mətn sahəsi və sürgü düymələri özü işlədir; checkbox istisnadır.
-    if (t.matches?.('input:not([type=checkbox]), textarea, select, [role=slider]')) return;
+    const slider = t.matches?.('input[type=range], input[type=color], input[type=checkbox], [role=slider]');
+    if (!slider && t.matches?.('input, textarea, select')) return;
+    // Sürgü ox düymələrini özü işlədir, qalan qısayollar (məsələn, geri alma) orada da keçərlidir.
+    if (slider && (/^Arrow/.test(e.key) || e.key === 'Enter')) return;
     if (handle(e, !!t.closest?.('button, a, label, input'))) e.preventDefault();
   };
   const up = (e: KeyboardEvent) => {

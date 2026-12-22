@@ -95,6 +95,10 @@
   font-weight: 500;
 }
 
+.row button:focus-visible {
+  outline-offset: -2px;
+}
+
 .main > span {
   overflow: hidden;
   text-overflow: ellipsis;

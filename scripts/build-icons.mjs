@@ -30,8 +30,9 @@ function toPath(file) {
   for (const [, tag, attrs] of read(file).matchAll(/<(path|line|polyline|polygon|circle|ellipse|rect)\s([^>]*?)\/?>/g)) {
     const a = Object.fromEntries([...attrs.matchAll(/([\w-]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
     if (a.fill === 'none' && tag === 'rect') continue; // Phosphor-un boş çərçivəsi
-    // Birləşən path-ların ilk «m» əmri mütləq olmalıdır.
-    parts.push(TO_PATH[tag](a).replace(/^m/, 'M'));
+    // Birləşən path-ların ilk «m» əmri mütləq olmalıdır, ondan sonrakı əmrsiz cütlər isə nisbi qalır.
+    const n = '\\s*,?\\s*(-?(?:\\d+\\.?\\d*|\\.\\d+))';
+    parts.push(TO_PATH[tag](a).replace(new RegExp(`^m${n}${n}(?=\\s*[-.\\d,])`), 'M$1 $2l').replace(/^m/, 'M'));
   }
   if (!parts.length) throw new Error(`Boş ikon: ${file}`);
   return parts.join('');

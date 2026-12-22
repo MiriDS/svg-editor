@@ -1,4 +1,4 @@
-import { useState, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { useState, type ButtonHTMLAttributes, type KeyboardEvent, type ReactNode } from 'react';
 import { isHex } from '../core/svg/color';
 import { az } from '../i18n/az';
 import { Icon, type IconName } from './Icon';
@@ -68,6 +68,11 @@ export function Segmented<T extends string | number>({ label, value, options, on
   );
 }
 
+/** Enter sahədən çıxır: klaviatura qısayolları yenidən işləyir. */
+const leaveOnEnter = (e: KeyboardEvent<HTMLInputElement>) => {
+  if (e.key === 'Enter') e.currentTarget.blur();
+};
+
 interface NumberFieldProps {
   label: string;
   value: number;
@@ -103,6 +108,7 @@ export function NumberField({ label, value, onChange, mark, min, max, step = 1, 
         if (Number.isFinite(v) && v >= (min ?? -Infinity) && v <= (max ?? Infinity)) onChange(v);
       }}
       onBlur={() => setDraft(null)}
+      onKeyDown={leaveOnEnter}
     />
   );
   if (bare) return input;
@@ -134,6 +140,7 @@ export function ColorField({ label, value, onChange, children }: { label: string
           if (isHex(v)) onChange(v);
         }}
         onBlur={() => setDraft(null)}
+        onKeyDown={leaveOnEnter}
       />
       {children}
     </div>
