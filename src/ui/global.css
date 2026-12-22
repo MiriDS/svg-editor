@@ -1,0 +1,142 @@
+:root {
+  --panel: #2a2a2c;
+  --canvas: #1b1b1d;
+  --field: #39393d;
+  --segment: #1f1f21;
+  --active: #424247;
+  --button: #3a3a3e;
+  --divider: #3d3d41;
+  --border: #4b4b50;
+  --text: #f0f0f2;
+  --muted: #b6b6bb;
+  --accent: #2f6fed;
+  --accent-hover: #2560d6;
+  --snap: #ff5c8a;
+  --warn-bg: #3d3524;
+  --warn-text: #ffe0a3;
+  --mono: 'JetBrains Mono', Consolas, monospace;
+  --shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 8px 28px rgb(0 0 0 / 0.45);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  font: 12px/1.35 Inter, 'Segoe UI', sans-serif;
+  letter-spacing: -0.003em;
+  color: var(--text);
+  background: var(--panel);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: background 0.16s, color 0.16s, transform 0.16s;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+h2 {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+::placeholder {
+  color: #a2a2a8;
+  opacity: 1;
+}
+
+:focus-visible {
+  outline: 2px solid #8fb4ff;
+  outline-offset: 1px;
+}
+
+/* Fayl sahəsi görünmür, fokus çərçivəsi onun etiketində göstərilir. */
+label:has(> .hidden:focus-visible) {
+  outline: 2px solid #8fb4ff;
+  outline-offset: 1px;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Fiqurların öz animasiyası (`data-id`) yalnız «Oynat» basılanda işləyir, ona görə istisnadır. */
+@media (prefers-reduced-motion: reduce) {
+  *:not([data-id]),
+  *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,59 @@
+.header {
+  grid-area: header;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--divider);
+}
+
+.home {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 44px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 4px;
+  padding-left: 10px;
+  border-left: 1px solid var(--divider);
+  color: var(--muted);
+}
+
+.name input {
+  max-width: 220px;
+  padding-right: 0;
+  background: none;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.history {
+  display: flex;
+  gap: 2px;
+  margin-left: auto;
+}
+
+@media (max-width: 960px) {
+  .header {
+    gap: 6px;
+    padding: 0 10px;
+  }
+
+  .home {
+    min-width: 44px;
+    justify-content: center;
+  }
+
+  .header .wide {
+    display: none;
+  }
+}

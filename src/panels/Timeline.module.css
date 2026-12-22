@@ -1,0 +1,160 @@
+.timeline {
+  flex: none;
+  height: 216px;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+  background: var(--panel);
+  animation: pop 0.3s both;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--divider);
+  color: var(--muted);
+}
+
+.head h2 {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.head > :last-child {
+  margin-left: auto;
+  font-size: 11px;
+}
+
+.tracks {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.scale,
+.row {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  align-items: center;
+}
+
+.scale {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 5px 0;
+  background: var(--panel);
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.scale > div {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.row {
+  height: 28px;
+}
+
+.row.selected {
+  background: var(--button);
+}
+
+.name {
+  height: 100%;
+  padding: 0 8px 0 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+  font-weight: 500;
+}
+
+.track {
+  position: relative;
+  height: 18px;
+  background: repeating-linear-gradient(90deg, var(--border) 0 1px, transparent 1px 25%);
+}
+
+.bar {
+  position: absolute;
+  inset-block: 0;
+  padding: 0 6px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #55555c;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+.loop {
+  background: repeating-linear-gradient(115deg, #505057 0 8px, #5a5a62 8px 16px);
+}
+
+.selected .bar {
+  background: var(--accent);
+}
+
+.playhead {
+  position: absolute;
+  inset: 0 0 0 130px;
+  pointer-events: none;
+}
+
+.playhead > div {
+  position: absolute;
+  inset-block: 0;
+  width: 2px;
+  background: var(--accent);
+}
+
+/* Sürgünün göstəricisi 14 px-dir: xətt onun ortası ilə üst-üstə düşür. */
+.frame {
+  inset: 24px 7px 0 137px;
+}
+
+.running {
+  left: 100%;
+  animation: playhead 4s linear infinite;
+}
+
+@keyframes playhead {
+  from {
+    left: 0;
+  }
+}
+
+@media (max-width: 960px) {
+  .row {
+    height: 44px;
+  }
+
+  .track,
+  .bar {
+    height: 32px;
+    line-height: 32px;
+  }
+
+  .scale,
+  .row {
+    grid-template-columns: 110px minmax(0, 1fr);
+  }
+
+  .playhead {
+    left: 110px;
+  }
+
+  .frame {
+    left: 117px;
+  }
+}

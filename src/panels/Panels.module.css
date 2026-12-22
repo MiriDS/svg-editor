@@ -1,0 +1,402 @@
+.panel {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+}
+
+.left {
+  grid-area: left;
+  border-right: 1px solid var(--divider);
+}
+
+.right {
+  grid-area: right;
+  border-left: 1px solid var(--divider);
+}
+
+.tabs {
+  padding: 12px 14px;
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Tablardan sonrakı ilk bölmənin öz xətti qalır, tab olmayanda isə lazım deyil. */
+.lottie > :first-child {
+  border-top: 0;
+}
+
+.layers {
+  padding: 0 8px 12px;
+}
+
+.empty {
+  margin: 24px 10px;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-top: 1px solid var(--divider);
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 32px;
+  padding-right: 4px;
+  border-radius: 5px;
+  animation: rise 0.3s both;
+  content-visibility: auto;
+  contain-intrinsic-height: 32px;
+}
+
+.row:hover {
+  background: #353539;
+}
+
+.selected,
+.selected:hover {
+  background: color-mix(in srgb, var(--accent) 38%, var(--panel));
+}
+
+.member {
+  padding-left: 22px;
+}
+
+.faded .main {
+  opacity: 0.55;
+}
+
+.over::before {
+  content: '';
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 2px;
+  background: var(--accent);
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-left: 6px;
+  text-align: left;
+  font-weight: 500;
+}
+
+.main > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.group .main {
+  font-weight: 700;
+}
+
+.preview {
+  flex: none;
+  border-radius: 4px;
+  background: #ededef;
+}
+
+.toggle {
+  width: 24px;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.toggle svg {
+  transition: transform 0.2s;
+}
+
+.toggle[aria-expanded='true'] svg {
+  transform: rotate(90deg);
+}
+
+.quiet {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  opacity: 0;
+}
+
+.row:hover .quiet,
+.quiet[aria-pressed='true'],
+.quiet:focus-visible {
+  opacity: 1;
+}
+
+.warning {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  color: #ffcb66;
+}
+
+.rename {
+  flex: 1;
+  height: 26px;
+  margin-left: 4px;
+}
+
+.search {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 14px 12px;
+}
+
+.searchField {
+  position: relative;
+}
+
+.searchField svg {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--muted);
+}
+
+.searchField input {
+  height: 34px;
+  padding-left: 34px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.icons {
+  padding: 4px 14px 14px;
+}
+
+.iconGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 6px;
+}
+
+.iconGrid > li {
+  position: relative;
+  aspect-ratio: 1;
+  animation: rise 0.28s both;
+}
+
+.iconGrid > li > button:first-child {
+  width: 100%;
+  height: 100%;
+}
+
+.iconGrid svg {
+  width: 22px;
+  height: 22px;
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.iconGrid > li > button:hover svg {
+  transform: scale(1.18);
+}
+
+.removeSaved {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--border);
+  opacity: 0;
+}
+
+.removeSaved svg {
+  width: 12px;
+  height: 12px;
+}
+
+li:hover > .removeSaved,
+.removeSaved:focus-visible {
+  opacity: 1;
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-top: 1px solid var(--divider);
+}
+
+.align {
+  display: flex;
+  justify-content: space-between;
+}
+
+.booleans {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.booleans button {
+  height: 58px;
+  align-content: center;
+  gap: 4px;
+  font-size: 11px;
+}
+
+.three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.gradient {
+  flex: 1;
+  height: 34px;
+  border-radius: 7px;
+}
+
+.size {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--segment);
+}
+
+.size > div {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--accent);
+  transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.warn {
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
+
+.presets button {
+  height: 74px;
+  align-content: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.demo {
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  background: #8fb4ff;
+}
+
+.demo[data-type='none'] {
+  border: 2px dashed #a2a2a8;
+  background: none;
+}
+
+.demo[data-type='draw'] {
+  border: 2px solid #8fb4ff;
+  background: none;
+}
+
+.demo[data-type='pulse'] {
+  border-radius: 50%;
+}
+
+[aria-pressed='true'] > .demo {
+  border-color: #fff;
+}
+
+[aria-pressed='true'] > .demo:not([data-type='draw'], [data-type='none']) {
+  background: #fff;
+}
+
+.code {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 14px 14px;
+}
+
+.code textarea {
+  flex: 1;
+  max-height: 620px;
+  min-height: 120px;
+  padding: 12px;
+  resize: none;
+  border: 0;
+  border-radius: 9px;
+  background: var(--canvas);
+  color: #dcdce0;
+  font: 11px/1.6 var(--mono);
+  white-space: pre;
+  tab-size: 2;
+}
+
+@media (max-width: 960px) {
+  .panel {
+    display: none;
+  }
+
+  .panel.open {
+    position: fixed;
+    inset: auto 0 60px;
+    z-index: 6;
+    height: 46%;
+    display: flex;
+    border: 0;
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -10px 30px rgb(0 0 0 / 0.5);
+    animation: pop 0.25s both;
+  }
+
+  .row {
+    height: 44px;
+    contain-intrinsic-height: 44px;
+  }
+
+  .toggle,
+  .quiet {
+    width: 44px;
+    height: 44px;
+    opacity: 1;
+  }
+
+  .align {
+    flex-wrap: wrap;
+  }
+
+  .searchField input {
+    height: 44px;
+  }
+
+  .removeSaved {
+    opacity: 1;
+  }
+}

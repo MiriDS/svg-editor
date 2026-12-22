@@ -1,0 +1,192 @@
+.start {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: var(--canvas);
+  animation: appear 0.3s both;
+}
+
+.grid {
+  min-height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+  gap: 56px;
+  align-items: center;
+  padding: 48px 72px;
+  background:
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.05) 0 1px, transparent 1px 120px),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.05) 0 1px, transparent 1px 120px),
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.02) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.02) 0 1px, transparent 1px 24px);
+}
+
+.drop {
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 40px 32px;
+  border-radius: 14px;
+  outline: 1.5px dashed #6a6a71;
+  outline-offset: -16px;
+  background: var(--panel);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.07), 0 24px 60px rgb(0 0 0 / 0.45);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.25s, outline-color 0.2s;
+  animation: pop 0.32s both;
+}
+
+.over {
+  outline-color: var(--accent);
+  transform: scale(1.015);
+}
+
+/* Ümumi fokus çərçivəsi bu qutunun qırıq xəttini əvəz etməsin, düymədə görünsün. */
+.drop:has(> input:focus-visible) {
+  outline: 1.5px dashed #6a6a71;
+  outline-offset: -16px;
+}
+
+.drop:has(> input:focus-visible) .pick {
+  outline: 2px solid #8fb4ff;
+  outline-offset: 2px;
+}
+
+.drop svg {
+  width: 100%;
+  max-width: 560px;
+}
+
+.curve {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+  animation: trace 1.3s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.drop h1 {
+  font-size: 32px;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.pick {
+  height: 40px;
+  padding: 0 20px;
+  font-size: 14px;
+}
+
+.formats {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.side h2 {
+  font-size: 14px;
+}
+
+.back {
+  align-self: start;
+}
+
+.sizes {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sizes button {
+  width: calc(100% + 24px);
+  min-height: 46px;
+  margin: 0 -12px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.sizes button:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+
+.sizes button > :last-child {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.shape {
+  width: 32px;
+  display: grid;
+  place-items: center;
+}
+
+.shape > span {
+  border-radius: 2px;
+  background: #fff;
+}
+
+.paste {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.paste textarea {
+  height: 92px;
+  padding: 12px;
+  resize: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #232325;
+  font: 12px/1.5 var(--mono);
+}
+
+.error {
+  min-height: 18px;
+  color: #ffb4a8;
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .drop {
+    min-height: 340px;
+    padding: 32px 24px;
+  }
+
+  .drop h1 {
+    font-size: 26px;
+  }
+
+  .pick {
+    height: 44px;
+  }
+}

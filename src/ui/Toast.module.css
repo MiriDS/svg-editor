@@ -1,0 +1,19 @@
+.area {
+  position: fixed;
+  inset: auto 0 80px;
+  z-index: 20;
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+}
+
+.toast {
+  max-width: min(80%, 560px);
+  padding: 10px 16px;
+  border-radius: 9px;
+  background: #f0f0f2;
+  color: #1b1b1d;
+  font-weight: 500;
+  box-shadow: 0 6px 22px rgb(0 0 0 / 0.5);
+  animation: pop 0.25s both;
+}
