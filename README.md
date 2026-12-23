@@ -17,6 +17,15 @@ pnpm dev               # http://localhost:5173
 | `pnpm test:e2e` | Playwright testləri; sistemdə Google Chrome olmalıdır |
 | `pnpm icons` | ikon kitabxanasını paketlərdən yenidən yaradır |
 
+## Dokploy
+
+Application yaradıb repozitoriyanı qoşun, sonra:
+
+- **Build Type:** Dockerfile, **Dockerfile Path:** `Dockerfile`, **Docker Context Path:** `.`
+- **Domains:** Container Port `80`, HTTPS açıq
+
+Mühit dəyişəni, verilənlər bazası və volume lazım deyil.
+
 ## Quruluş
 
 ```
